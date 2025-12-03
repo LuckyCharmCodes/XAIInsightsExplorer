@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAI Insights Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-gray-900 text-gray-100 font-sans">
+    <custom-navbar></custom-navbar>
+
+    <main>
+        <section class="hero-section relative overflow-hidden">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-30 animate-gradient">
+            </div>
+            <div class="container mx-auto px-6 py-32 relative z-10 text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 font-orbitron tracking-tight">
+                    XAI Insights Explorer <span class="text-purple-400">🧠✨</span>
+                </h1>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-8 font-inter">
+                    Decode your AI model's decision-making with powerful explainability tools
+                </p>
+                <a href="#main-content"
+                    class="cta-button inline-block px-8 py-4 rounded-full font-medium text-lg transition-all duration-300">
+                    🚀 Start Analyzing
+                </a>
+            </div>
+        </section>
+
+        <section id="main-content" class="container mx-auto px-6 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i data-feather="upload" class="mr-2"></i> Upload Your Data
+                    </h2>
+                    <div
+                        class="file-upload-area p-8 border-2 border-dashed border-gray-700 rounded-lg text-center mb-4 transition-colors duration-300">
+                        <i data-feather="file-text" class="w-12 h-12 mx-auto text-gray-400 mb-3"></i>
+                        <p class="mb-3">Drag & drop your CSV file here</p>
+                        <input type="file" id="file-input" class="hidden" accept=".csv">
+                        <button class="secondary-button px-4 py-2 rounded-md"
+                            onclick="document.getElementById('file-input').click()">
+                            Browse Files
+                        </button>
+                        <p id="file-name" class="mt-3 text-sm font-medium text-purple-400 min-h-[20px]"></p>
+                    </div>
+                    <div class="preview-table max-h-60 overflow-y-auto">
+                        <table class="w-full">
+                            <thead class="sticky top-0 bg-gray-800">
+                                <tr>
+                                    <th class="px-4 py-2 text-left">Feature 1</th>
+                                    <th class="px-4 py-2 text-left">Feature 2</th>
+                                    <th class="px-4 py-2 text-left">Target</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-700">
+                                    <td class="px-4 py-2">N/a</td>
+                                    <td class="px-4 py-2">N/a</td>
+                                    <td class="px-4 py-2">N/a</td>
+                                </tr>
+                                <!-- More rows would be dynamically added -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i data-feather="cpu" class="mr-2"></i> Model Configuration
+                    </h2>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block mb-2">Target Column</label>
+                            <select id="target-col-select"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-md px-4 py-2">
+                                <option>Select target column</option>
+                            </select>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button id="train-btn"
+                                class="primary-button flex-1 py-3 rounded-md flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20">
+                                <i data-feather="activity" class="mr-2"></i> Train Model
+                            </button>
+                            <input type="file" id="model-input" class="hidden" accept=".pkl">
+                            <button id="upload-model-btn"
+                                class="secondary-button flex-1 py-3 rounded-md flex items-center justify-center transition-all duration-300"
+                                onclick="document.getElementById('model-input').click()">
+                                <i data-feather="upload" class="mr-2"></i> Upload Model
+                            </button>
+                        </div>
+                        <p id="model-status" class="text-sm text-gray-400 text-center">Current Status: <span
+                                class="text-yellow-500">No model loaded</span></p>
+
+                        <div class="model-performance-card bg-gray-800 p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span>Model Accuracy</span>
+                                <span id="model-accuracy">N/A</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div id="model-accuracy-bar"
+                                    class="bg-gradient-to-r from-blue-500 to-purple-500 h-2.5 rounded-full"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mx-auto px-6 py-12 bg-gray-800 rounded-xl mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-center font-orbitron">
+                Explain Model Predictions
+            </h2>
+
+            <div class="mb-8">
+                <label class="block mb-2">Select Instance to Explain</label>
+                <div class="flex items-center space-x-4">
+                    <input type="range" id="instance-slider" min="0" max="100" value="0"
+                        class="w-full accent-purple-500">
+                    <span id="instance-value" class="text-lg font-medium">#0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold flex items-center">
+                            <i data-feather="bar-chart-2" class="mr-2 text-blue-400"></i> SHAP Explanation
+                        </h3>
+                        <button class="secondary-button px-3 py-1 rounded-md text-sm">
+                            <i data-feather="download" class="mr-1"></i> Export
+                        </button>
+                    </div>
+                    <div id="shap-plot"
+                        class="explanation-placeholder bg-gray-700 rounded-lg h-100 flex items-center justify-center overflow-hidden">
+                        <p class="text-gray-400">SHAP visualization will appear here</p>
+                    </div>
+                    <p class="mt-4 text-gray-300 text-sm">
+                        SHAP values show how much each feature contributes to the prediction, either positively or
+                        negatively.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold flex items-center">
+                            <i data-feather="pie-chart" class="mr-2 text-purple-400"></i> LIME Explanation
+                        </h3>
+                        <button class="secondary-button px-3 py-1 rounded-md text-sm">
+                            <i data-feather="download" class="mr-1"></i> Export
+                        </button>
+                    </div>
+                    <div id="lime-plot"
+                        class="explanation-placeholder bg-gray-700 rounded-lg h-100 flex items-center justify-center overflow-hidden">
+                        <p class="text-gray-400">LIME visualization will appear here</p>
+                    </div>
+                    <p class="mt-4 text-gray-300 text-sm">
+                        LIME explains predictions by approximating the model locally with an interpretable model.
+                    </p>
+                </div>
+            </div>
+
+            <div class="prediction-summary bg-gray-900 p-6 rounded-xl">
+                <h3 class="text-xl font-bold mb-4">Prediction Summary</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="text-sm text-gray-400 mb-1">Predicted Class</div>
+                        <div id="pred-class" class="text-xl font-bold text-purple-400">-</div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="text-sm text-gray-400 mb-1">Confidence</div>
+                        <div id="pred-conf" class="text-xl font-bold">-</div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="text-sm text-gray-400 mb-1">True Class</div>
+                        <div id="true-class" class="text-xl font-bold">-</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+
+</html>

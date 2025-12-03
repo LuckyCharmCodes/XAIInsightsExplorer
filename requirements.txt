@@ -1,0 +1,8 @@
+flask
+flask-cors
+pandas
+numpy
+shap
+lime
+matplotlib
+scikit-learn
